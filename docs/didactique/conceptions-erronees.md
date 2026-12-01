@@ -1,3 +1,5 @@
+% Copyright 2026 Brice Canvel <brccvl@proton.me>
+% SPDX-License-Identifier: LicenseRef-usage-pedagogique
 % Traduction française pour un usage pédagogique.
 % Sources : Barendsen, Schulte et Sentance, Computer Science Education (Bloomsbury), p. 180 ;
 % Harrison, How to Teach Computer Science (John Catt Educational), p. 94 et tableaux.

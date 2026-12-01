@@ -1,3 +1,5 @@
+/* Copyright 2026 Brice Canvel <brccvl@proton.me>
+ * SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 /* comp_carre.js — Complétion du carré, explication guidée
  * Usage: <div id="comp_carre" class="comp_carre"></div>
  */

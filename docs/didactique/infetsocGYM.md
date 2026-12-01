@@ -1,3 +1,6 @@
+% Copyright 2026 Brice Canvel <brccvl@proton.me>
+% SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
 # Thématiques abordées au gymnase
 
 *Extraits du Plan d’études gymnasiales – Informatique (2019)*

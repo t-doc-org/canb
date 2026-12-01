@@ -1,4 +1,4 @@
-% Copyright 2026 Brice Canvel
+% Copyright 2026 Brice Canvel <brccvl@proton.me>
 % SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 # Check-in numérique

@@ -1,3 +1,5 @@
+/* Copyright 2026 Brice Canvel <brccvl@proton.me>
+ * SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 /* fonc_quad.js — Fonction quadratique interactive
  * Usage: <div id="fonc_quad" class="fonc_quad"></div>
  * Requires Chart.js (loaded automatically if absent).

@@ -1,3 +1,5 @@
+/* Copyright 2026 Brice Canvel <brccvl@proton.me>
+ * SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 /* fonc_quad_exos.js — Exercices sur les formes de la fonction quadratique
  * Usage: <div id="fonc_quad_exos" class="fonc_quad_exos"></div>
  * Requires Chart.js (loaded automatically if absent).

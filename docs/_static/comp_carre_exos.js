@@ -1,3 +1,5 @@
+/* Copyright 2026 Brice Canvel <brccvl@proton.me>
+ * SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 /* comp_carre_exos.js — Exercices sur la complétion du carré
  * Usage: <div id="comp_carre_exos" class="comp_carre_exos"></div>
  */

@@ -1,3 +1,5 @@
+/* Copyright 2026 Brice Canvel <brccvl@proton.me>
+ * SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 /* atelier_rsa.js — Atelier RSA (généré par web/build_embed.py, ne pas modifier à la main)
  * Usage : <div id="atelier_rsa" class="atelier_rsa"></div>
  * avec atelier_rsa.css chargé dans la page.

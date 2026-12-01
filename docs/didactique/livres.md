@@ -1,3 +1,6 @@
+% Copyright 2026 Brice Canvel <brccvl@proton.me>
+% SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
 # Technologies du futur et impacts sociaux dans la littérature de fiction  
 ## Ressource pour le cours d'informatique
 

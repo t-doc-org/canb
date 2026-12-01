@@ -1,3 +1,6 @@
+% Copyright 2026 Brice Canvel <brccvl@proton.me>
+% SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
 # La jeunesse débat – Développer l'art du débat en classe
 
 (généré par chatGPT)

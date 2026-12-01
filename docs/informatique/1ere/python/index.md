@@ -1,3 +1,6 @@
+% Copyright 2026 Brice Canvel <brccvl@proton.me>
+% SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
 # Programmation
 
 Un compte edufr/studentfr est nécessaire pour exécuter des agents.

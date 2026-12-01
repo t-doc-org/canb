@@ -1,3 +1,6 @@
+% Copyright 2026 Brice Canvel <brccvl@proton.me>
+% SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
 # Numérique et société - Liste des thèmes
 
 Chaque groupe traite l'un des thèmes ci-dessous. Les questions sont des pistes pour orienter vos recherches : vous n'êtes pas obligés de répondre à toutes, et vous pouvez en ajouter d'autres.
