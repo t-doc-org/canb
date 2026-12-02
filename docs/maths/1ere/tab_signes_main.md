@@ -3,6 +3,10 @@
 
 # Tableaux de signes
 
+[Illustration tableaux de signes](https://e-apprendre.ch/t-doc/maths/1ere/tableau-de-signes.html)
+
+[Entrainer les tableaux de signes](https://e-apprendre.ch/t-doc/maths/1ere/exercice-tableau-de-signes.html)
+
 ```{toctree}
 tab_signes
 tab_signes_corrige
