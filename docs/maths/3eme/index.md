@@ -24,3 +24,5 @@
 [Dérivation - exercices d'entraînement - dérivée de (g(x))^n](https://e-apprendre.ch/t-doc/maths/3eme/derivee-composee-pas-a-pas.html)
 
 [Dérivation - lien dérivée et variations](https://e-apprendre.ch/t-doc/maths/3eme/derivee-variations-app.html)
+
+[Dérivation - activité associer f et f'](https://e-apprendre.ch/t-doc/maths/3eme/jeu-familles-derivee.html)
