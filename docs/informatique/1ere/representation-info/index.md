@@ -9,6 +9,7 @@ introduction
 entiers-non-signes
 entiers-signes
 outil-bin-dec-hex
+caracteres-intro
 caracteres
 couleurs
 images
