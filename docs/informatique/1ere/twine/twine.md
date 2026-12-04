@@ -124,6 +124,11 @@ Dans notre scénario, si la valeur de ```key``` est ```true```, le joueur contin
 
 ### Demander une info à l'utilisateur
 Le joueur va se voir poser une énigme. Il va devoir répondre. Pour cela, on va utiliser l'instruction ```input-box``` qui affiche une zone de texte directement dans la page, dans laquelle le joueur peut écrire sa réponse. Grâce au mot ```bind```, ce que le joueur écrit est automatiquement stocké dans la variable ```reponse``` (cela est similaire à ```reponse=input()``` en python) :
+```{figure} images/twine_12.png
+:alt: Twine énigme - 1
+:width: 500px
+:align: center
+```
 
 ```
 Vous avez passé la muraille et vous vous retrouvez nez à nez avec un sage. Celui-ci vous pose une énigme.
@@ -145,6 +150,11 @@ Quelques explications :
 - le lien ```Répondre``` mène à une nouvelle page ```verification``` : c'est lorsque le joueur clique dessus que sa réponse est validée.
 
 Il faut ensuite vérifier si la réponse est correcte. Dans la page ```verification```, on utilise à nouveau une structure ```if...else``` :
+```{figure} images/twine_13.png
+:alt: Twine énigme - 2
+:width: 500px
+:align: center
+```
 
 ```
 (if: $reponse is "parchemin")

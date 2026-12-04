@@ -37,9 +37,9 @@ Toute utilisation de l'IA sera pénalisée de la note 1. Ainsi, utiliser un conc
 | L'histoire est cohérente | **1pt** |
 | Le texte est soigné (français/allemand correct, phrases élaborées) | **2pt** | 
 | L'histoire utilise une variable pour garder un élément en mémoire qui est utilisé dans une autre page | **1pt** |
-| L'histoire utilise un ```prompt``` (demande d'information au joueur) | **1pt** |
-| L'histoire utilise une variable pour le prompt afin de prendre une décision en fonction de la réponse du joueur | **1pt** |
-| L'histoire utilise 2 conditions ```if``` - une pour le prompt et une pour autre chose (par exemple la possession ou non d'un objet) | **3 pt** |
+| L'histoire utilise une zone de saisie ```input-box``` (demande d'information au joueur) | **1pt** |
+| L'histoire utilise une variable pour la zone de saisie afin de prendre une décision en fonction de la réponse du joueur | **1pt** |
+| L'histoire utilise 2 conditions ```if``` - une pour la zone de saisie et une pour autre chose (par exemple la possession ou non d'un objet) | **3 pt** |
 
 **Total : 12 points possibles pour atteindre 4**
 
@@ -58,7 +58,7 @@ Toute utilisation de l'IA sera pénalisée de la note 1. Ainsi, utiliser un conc
 | Critère | Points |
 |---------|-------|
 | L'histoire contient plus de chemins et de fins que le minimum demandés pour obtenir un 4 | **2 pts** |
-| L'histoire contient des éléments complexes supplémentaires (```variables```, ```prompt```, ```if```) | **2 pts** |
+| L'histoire contient des éléments complexes supplémentaires (```variables```, ```input-box```, ```if```) | **2 pts** |
 
 **Total possible : 20 points possibles pour atteindre 6**
 
