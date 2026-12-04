@@ -106,7 +106,7 @@ Le joueur poursuit son chemin et arrive devant une porte :
 
 A ce moment de l'histoire, on voudrait que la porte s'ouvre s'il a pris la clé précédemment et sinon qu'il retourne au début du jeu.
 
-Pour cela, on peut utiliser une structure ```ìf...else``` :
+Pour cela, on peut utiliser une structure ```if...else``` :
 
 ```
 (if: qqc)
@@ -123,19 +123,43 @@ Dans notre scénario, si la valeur de ```key``` est ```true```, le joueur contin
 ```
 
 ### Demander une info à l'utilisateur
-Le joueur va se voir poser une énigme. Il va devoir répondre. Pour cela, on va utiliser l'instruction ```prompt``` qui permet d'afficher pop-up et dans lequel le joueur peut entrer du texte. Le résultat de ce prompt sera stocké dans une variable ```reponse``` (cela est similaire à ```reponse=input()```en python) :
-```{figure} images/twine_12.png
-:alt: Twine énigme - 1
-:width: 500px
-:align: center
+Le joueur va se voir poser une énigme. Il va devoir répondre. Pour cela, on va utiliser l'instruction ```input-box``` qui affiche une zone de texte directement dans la page, dans laquelle le joueur peut écrire sa réponse. Grâce au mot ```bind```, ce que le joueur écrit est automatiquement stocké dans la variable ```reponse``` (cela est similaire à ```reponse=input()``` en python) :
+
+```
+Vous avez passé la muraille et vous vous retrouvez nez à nez avec un sage. Celui-ci vous pose une énigme.
+
+Mon premier est une portion.
+Mon second est au bout de la bouche.
+Mon troisième possède 5 doigts.
+Passe muraille ne se sépare jamais de mon tout.
+
+(set: $reponse to "")
+(input-box: bind $reponse, "=X=", 1)
+
+[[Répondre->verification]]
 ```
 
-Il faut ensuite vérifer si la réponse est correcte. On utilise ici à nouveau une structure ```ìf...else``` :
-```{figure} images/twine_13.png
-:alt: Twine énigme - 2
-:width: 500px
-:align: center
-``` 
+Quelques explications :
+- ```(set: $reponse to "")``` vide la variable au cas où le joueur aurait déjà joué une partie ;
+- ```"=X="``` indique la largeur de la zone de texte (ici, un tiers de la page, centré) et ```1``` le nombre de lignes ;
+- le lien ```Répondre``` mène à une nouvelle page ```verification``` : c'est lorsque le joueur clique dessus que sa réponse est validée.
+
+Il faut ensuite vérifier si la réponse est correcte. Dans la page ```verification```, on utilise à nouveau une structure ```if...else``` :
+
+```
+(if: $reponse is "parchemin")
+[Félicitations, vous avez répondu juste. Vous pouvez entrer au paradis.]
+(else:)
+[La réponse est fausse et le sage vous fait prisonnier. C'est la fin du voyage pour vous.]
+```
+
+```{note}
+La vérification se fait dans une autre page, car si on écrivait le ```if``` directement sous la zone de texte, il serait évalué tout de suite, avant même que le joueur ait écrit quoi que ce soit.
+```
+
+```{tip}
+La comparaison est sensible aux majuscules : ```Parchemin``` sera considéré comme faux. Pour accepter les deux, on peut écrire ```(if: (lowercase: $reponse) is "parchemin")```.
+```
 
 ## L'histoire complète
 Voici les différentes pages que nous avons créées avec les liens qui existent entre elles :
