@@ -33,7 +33,7 @@ Voir l'[exemple de document de sources][exemple-sources].
 - Pour chaque partie, écrire le texte en indiquant la source (d'où vient l'information) :
   - document papier : titre et numéro de page ;
   - site web : lien vers le site et date de consultation.
-- Pour citer les sources, voir le [guide du travail de maturité](https://new.cscfr.ch/images/stories/media/tm/TM_Guide_2025_26_F.pdf) (annexes 2 et 3).
+- Pour citer les sources, voir le [guide du travail de maturité](https://new.cscfr.ch/images/stories/media/tm/TM_Guide_2026_27_F.pdf) (annexes 2 et 3).
 
 ### 3. Créer la page web
 
