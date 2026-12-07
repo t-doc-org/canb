@@ -1,7 +1,7 @@
 % Copyright 2026 Brice Canvel <brccvl@proton.me>
 % SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
-# Révisions - Synthèse
+# Révisions - Synthèse - Pythontutor
 
 Résumé des notions de base en Python, avec les exemples de la présentation.
 Chaque programme s'exécute pas à pas avec [Python Tutor](https://pythontutor.com):
