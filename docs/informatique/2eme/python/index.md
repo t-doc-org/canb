@@ -10,6 +10,8 @@ revisions-if
 revisions-boucle-while
 erreurs
 revisions-fonctions
+revisions-synthese
+revisions-synthese-pt
 boucle-for
 fonctions
 fonctions-exo-supp
