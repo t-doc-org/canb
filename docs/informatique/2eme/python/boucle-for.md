@@ -2,7 +2,7 @@
 % Copyright 2026 Brice Canvel <brccvl@proton.me>
 % SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
-# Boucle for
+# Boucle `for`
 
 La boucle `for` permet de répéter un bloc d'instructions un nombre de fois connu
 à l'avance. Mais elle permet de faire des choses beaucoup plus intéressantes,
