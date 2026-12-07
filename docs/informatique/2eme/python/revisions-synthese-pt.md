@@ -1,7 +1,7 @@
 % Copyright 2026 Brice Canvel <brccvl@proton.me>
 % SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
-# Révisions - Synthèse - Python tutor
+# Révisions - Synthèse
 
 Résumé des notions de base en Python, avec les exemples de la présentation.
 Chaque programme s'exécute pas à pas avec [Python Tutor](https://pythontutor.com):
@@ -278,14 +278,23 @@ Réponses utilisées pour `input()`: `16`, `27`, `26`
 
 ### Erreurs de syntaxe
 
-```{iframe} https://pythontutor.com/iframe-embed.html#code=n%20%3D%207%0Aif%20n%20%3C%2010%0A%20%20print%28%22n%20est%20plus%20petit%20que%2010.%29%0Aelse%3A%0A%20%20print%28%22n%20est%20plus%20grand.%22&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=nevernest&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false
-:style: height: 400px; width: 100%;
+```{exec} python
+:editor:
+n = 7
+if n < 10
+  print("n est plus petit que 10.)
+else:
+  print("n est plus grand."
 ```
 
 ### Erreurs d'exécution
 
-```{iframe} https://pythontutor.com/iframe-embed.html#code=a%20%3D%207%0Ab%20%3D%200%0Aprint%28a%20%2F%20b%29%0Aprint%28c%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=nevernest&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false
-:style: height: 400px; width: 100%;
+```{exec} python
+:editor:
+a = 7
+b = 0
+print(a / b)
+print(c)
 ```
 
 ### Erreur de logique
