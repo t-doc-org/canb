@@ -69,7 +69,7 @@ Chacune des trois parties donne une note : **note = points obtenus × 5 / total 
 | Le thème est divisé en différentes sections pertinentes | 0 – 4 | **× 0,5** |
 | Le contenu est scientifiquement exact | 0 – 4 | **× 1** |
 | Le thème est traité de manière approfondie | 0 – 4 | **× 1** |
-| Les sources sont indiquées pour chaque partie du contenu | 0 – 4 | **× 1** |
+| Les sources sont variées et indiquées pour chaque partie du contenu | 0 – 4 | **× 1** |
 | La langue est soignée | 0 – 4 | **× 0,5** |
 
 **Total : 16 points possibles** (somme des pondérations : 4 × 4 points)
