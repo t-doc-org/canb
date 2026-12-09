@@ -48,3 +48,9 @@ tab_signes_main
 ```{toctree}
 func_quad_main
 ```
+
+### Trigonométrie
+
+[Trigonométrie dans le triangle rectangle - exemples](https://www.e-apprendre.ch/t-doc/maths/1ere/trigo-exemples.html)
+
+[Trigonométrie dans le triangle rectangle - exercices](https://www.e-apprendre.ch/t-doc/maths/1ere/trigo-exercices.html)
