@@ -11,6 +11,5 @@ entiers-signes
 outil-bin-dec-hex
 caracteres-intro
 caracteres
-couleurs
 images
 ```

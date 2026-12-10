@@ -1,0 +1,299 @@
+/* Copyright 2026 Brice Canvel <brccvl@proton.me>
+ * SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
+/* pnm_editor.css — styles de l'éditeur PBM / PGM / PPM.
+ * Toutes les règles sont limitées à .pnm-ed pour ne pas toucher au site.
+ * Les couleurs suivent le thème du site (clair / sombre) quand il en a un.
+ */
+
+.pnm-ed {
+    --pnm-bg: var(--pst-color-background, #ffffff);
+    --pnm-surface: var(--pst-color-surface, #f3f4f6);
+    --pnm-text: var(--pst-color-text-base, #222832);
+    --pnm-muted: var(--pst-color-text-muted, #646a73);
+    --pnm-border: var(--pst-color-border, #d1d5db);
+    --pnm-accent: var(--pst-color-primary, #0a7d91);
+    --pnm-error: var(--pst-color-danger, #c92a2a);
+    --pnm-warning: var(--pst-color-warning, #b35c00);
+    --pnm-mono: var(--pst-font-family-monospace,
+                    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+
+    color: var(--pnm-text);
+    background: var(--pnm-bg);
+    border: 1px solid var(--pnm-border);
+    border-radius: 8px;
+    margin: 1rem 0;
+    overflow: hidden;
+    font-size: 0.95rem;
+}
+
+/* ── barre du haut ─────────────────────────────────────────────── */
+
+.pnm-ed .pnm-ed-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--pnm-surface);
+    border-bottom: 1px solid var(--pnm-border);
+}
+
+.pnm-ed .pnm-ed-info {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.pnm-ed .pnm-ed-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pnm-ed .pnm-ed-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0 0.25rem 0 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.pnm-ed .pnm-ed-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--pnm-text);
+    background: var(--pnm-bg);
+    border: 1px solid var(--pnm-border);
+    border-radius: 5px;
+    padding: 0.15rem 0.6rem;
+    cursor: pointer;
+}
+
+.pnm-ed .pnm-ed-btn:hover:not(:disabled) {
+    border-color: var(--pnm-accent);
+    color: var(--pnm-accent);
+}
+
+.pnm-ed .pnm-ed-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* ── corps : texte à gauche, image à droite ────────────────────── */
+
+.pnm-ed .pnm-ed-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.pnm-ed .pnm-ed-source {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    position: relative;
+    border-right: 1px solid var(--pnm-border);
+}
+
+.pnm-ed .pnm-ed-gutter {
+    flex: none;
+    overflow: hidden;
+    min-width: 2.6em;
+    padding: 0.5rem 0;
+    background: var(--pnm-surface);
+    color: var(--pnm-muted);
+    border-right: 1px solid var(--pnm-border);
+    font-family: var(--pnm-mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: right;
+    user-select: none;
+}
+
+.pnm-ed .pnm-ed-gutter-inner > div {
+    padding: 0 0.5em;
+}
+
+.pnm-ed .pnm-ed-gutter-inner > div.pnm-ed-err {
+    color: #ffffff;
+    background: var(--pnm-error);
+}
+
+.pnm-ed .pnm-ed-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    resize: vertical;
+    background: var(--pnm-bg);
+    color: var(--pnm-text);
+    font-family: var(--pnm-mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: pre;
+    overflow: auto;
+    tab-size: 4;
+}
+
+.pnm-ed .pnm-ed-text:focus {
+    box-shadow: inset 0 0 0 2px var(--pnm-accent);
+}
+
+.pnm-ed .pnm-ed-text::selection {
+    background: #ffd8a8;
+    color: #222832;
+}
+
+.pnm-ed .pnm-ed-text[readonly] {
+    background: var(--pnm-surface);
+}
+
+.pnm-ed .pnm-ed-view {
+    flex: 0 1 auto;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    margin: 0 auto;
+}
+
+.pnm-ed .pnm-ed-stage {
+    position: relative;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    min-width: 120px;
+}
+
+.pnm-ed .pnm-ed-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    outline: 1px solid var(--pnm-border);
+    cursor: crosshair;
+}
+
+.pnm-ed .pnm-ed-placeholder {
+    color: var(--pnm-muted);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.pnm-ed .pnm-ed-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pnm-surface);
+    border: 1px dashed var(--pnm-border);
+    border-radius: 6px;
+}
+
+.pnm-ed .pnm-ed-convert {
+    font-size: 0.95rem;
+    padding: 0.35rem 0.9rem;
+}
+
+.pnm-ed .pnm-ed-pixel {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 1.6em;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.pnm-ed .pnm-ed-pixel code {
+    font-family: var(--pnm-mono);
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    white-space: pre;
+}
+
+.pnm-ed .pnm-ed-hint {
+    color: var(--pnm-muted);
+}
+
+.pnm-ed .pnm-ed-swatch {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border: 1px solid var(--pnm-border);
+    border-radius: 3px;
+}
+
+/* ── messages ──────────────────────────────────────────────────── */
+
+.pnm-ed .pnm-ed-messages:empty {
+    display: none;
+}
+
+.pnm-ed .pnm-ed-messages {
+    border-top: 1px solid var(--pnm-border);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+.pnm-ed .pnm-ed-error,
+.pnm-ed .pnm-ed-warning {
+    padding: 0.1rem 0 0.1rem 1.4em;
+    position: relative;
+}
+
+.pnm-ed .pnm-ed-error { color: var(--pnm-error); }
+.pnm-ed .pnm-ed-warning { color: var(--pnm-warning); }
+
+.pnm-ed .pnm-ed-error::before,
+.pnm-ed .pnm-ed-warning::before {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+}
+
+.pnm-ed .pnm-ed-error::before { content: "✖"; }
+.pnm-ed .pnm-ed-warning::before { content: "⚠"; }
+
+/* ── mode « image seule » ──────────────────────────────────────── */
+
+.pnm-ed.pnm-ed-image-only {
+    border: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pnm-ed.pnm-ed-image-only .pnm-ed-bar,
+.pnm-ed.pnm-ed-image-only .pnm-ed-source {
+    display: none;
+}
+
+.pnm-ed.pnm-ed-image-only .pnm-ed-messages {
+    border: 0;
+}
+
+.pnm-ed.pnm-ed-image-only .pnm-ed-canvas {
+    cursor: default;
+}
+
+/* Petit écran : le texte au-dessus de l'image */
+@media (max-width: 640px) {
+    .pnm-ed .pnm-ed-source {
+        border-right: 0;
+        border-bottom: 1px solid var(--pnm-border);
+    }
+}

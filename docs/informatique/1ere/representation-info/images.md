@@ -4,6 +4,9 @@
 
 # Images
 
+<link rel="stylesheet" href="../../../_static/pnm_editor.css">
+<script src="../../../_static/pnm_editor.js"></script>
+
 Nous avons vu comment représenter des nombres et des caractères. Maintenant nous
 allons nous intéresser aux images.
 
@@ -14,9 +17,7 @@ d'information pour qu'un autre groupe puisse la reproduire exactement.
 
 ````{list-grid} 1fr 1fr
 -   # Dessin 1
-    ```{exec} pnm
-    :class: hidden
-    :when: load
+    <pre class="pnm-editor" data-mode="image" data-size="240">
     P1
     10 10
     0 0 1 1 1 1 1 1 1 1
@@ -29,7 +30,7 @@ d'information pour qu'un autre groupe puisse la reproduire exactement.
     1 1 1 1 1 1 1 1 0 0
     0 0 1 1 1 1 1 1 1 1
     0 0 1 1 1 1 1 1 1 1
-    ```
+    </pre>
 
 -   # Dessin 2
     <svg style="display: block; margin: 1rem auto;" width="300"
@@ -42,9 +43,7 @@ d'information pour qu'un autre groupe puisse la reproduire exactement.
     </svg>
 
 -   # Dessin 3
-    ```{exec} pnm
-    :class: hidden
-    :when: load
+    <pre class="pnm-editor" data-mode="image" data-size="240">
     P3
     12 12
     256
@@ -60,7 +59,7 @@ d'information pour qu'un autre groupe puisse la reproduire exactement.
     0 255 0 0 255 0 0 0 255 0 0 255 255 0 0 255 0 0 0 255 0 0 255 0 0 0 255 0 0 255 255 0 0 255 0 0
     255 0 0 255 0 0 0 255 0 0 255 0 0 0 255 0 0 255 255 0 0 255 0 0 0 255 0 0 255 0 0 0 255 0 0 255
     255 0 0 255 0 0 0 255 0 0 255 0 0 0 255 0 0 255 255 0 0 255 0 0 0 255 0 0 255 0 0 0 255 0 0 255
-    ```
+    </pre>
 
 -   # Dessin 4
     <svg style="display: block; margin: 1rem auto;" width="300"
@@ -133,8 +132,7 @@ Dans l'image suivante, nous avons sélectionné une toute petite partie:
 
 Encodage d'une image en PPM (Portable PixMap)
 
-```{exec} pnm
-:when: load
+<pre class="pnm-editor" data-readonly>
 P3
 10 6
 255
@@ -147,7 +145,7 @@ P3
 60 170 180 53 148 194 50 127 198 55 107 188 73 96 172 98 92 163 116 90 156 128
 187 102 83 195 117 84 194 143 82 182 170 77 158 185 70 126 184 60 99 172 68 92
 164 96 98 168 124 100 171 141
-```
+</pre>
 
 Les images matricielles contiennent énormément de pixels, par conséquent elles
 occupent rapidement beaucoup d'espace de stockage.
@@ -185,8 +183,7 @@ séparées par un espace ou un retour à la ligne:
 {.lower-alpha-paren}
 1.  Sans convertir l'image, imaginez ce que représente l'image ci-dessous?
 
-```{exec} pnm
-:editor:
+<pre class="pnm-editor" data-save="images-cercle" data-convert>
 P1
 10 10
 0 0 0 0 0 0 0 0 0 0
@@ -199,7 +196,7 @@ P1
 0 1 1 0 0 0 0 1 1 0
 0 0 1 1 1 1 1 1 0 0
 0 0 0 0 0 0 0 0 0 0
-```
+</pre>
 
 {.lower-alpha-paren}
 2.  Vérifiez votre réponse en convertissant l'image.
@@ -215,7 +212,7 @@ questions suivantes avant de convertir l'image:
 2.  Que représentent les valeurs de la deuxième ligne et celle de la troisième ligne?
 3.  Que représente l'image dont l'encodage est donné ci-dessous?
 
-```{exec} pnm
+<pre class="pnm-editor" data-readonly data-convert>
 P2
 8 8
 3
@@ -227,7 +224,7 @@ P2
 1 2 2 2 2 2 2 1
 3 2 0 1 1 0 2 3
 3 3 1 1 1 1 3 3
-```
+</pre>
 
 ```{solution}
 {.lower-alpha-paren}
@@ -238,6 +235,72 @@ P2
     description de l'image.
 3.  Difficile à déterminer ainsi.
 ```
+
+## Codage des couleurs
+
+Pour encoder une image en couleurs, il faut d'abord savoir représenter une
+couleur avec des nombres.
+
+### Le système RGB
+
+Le système RGB (pour Red Green Blue), noté parfois RVB en français, décrit une
+couleur en mélangeant trois couleurs primaires: le rouge, le vert et le bleu.
+On additionne une certaine quantité de chacune pour obtenir la couleur finale:
+c'est la **synthèse additive**.
+
+```{figure} images/rgb-color.png
+:alt: Synthèse additive des couleurs RGB
+:width: 30%
+:align: center
+```
+
+Chaque composante est un nombre entre 0 (absente) et 255 (intensité maximale),
+soit 256 valeurs possibles, ce qui tient dans 1 octet. Un pixel en couleur
+occupe donc **3 octets**.
+
+Exemple: le rouge est représenté par (255, 0, 0).
+
+### Code hexadécimal
+
+On écrit souvent les trois composantes en hexadécimal: il suffit de 2 chiffres
+par composante (de $00_{16}$ à $FF_{16}$). Le code commence par `#`.
+
+Exemple: le rouge s'écrit `#FF0000`.
+
+### Couleurs principales
+
+| Couleur | Nom | Code hexadécimal | Code décimal (R, G, B) |
+|:-------:|:----|:----------------:|:----------------------:|
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#000000"></span> | noir | `#000000` | (0, 0, 0) |
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#FFFFFF"></span> | blanc | `#FFFFFF` | (255, 255, 255) |
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#FF0000"></span> | rouge | `#FF0000` | (255, 0, 0) |
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#00FF00"></span> | vert | `#00FF00` | (0, 255, 0) |
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#0000FF"></span> | bleu | `#0000FF` | (0, 0, 255) |
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#FFFF00"></span> | jaune | `#FFFF00` | (255, 255, 0) |
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#00FFFF"></span> | cyan | `#00FFFF` | (0, 255, 255) |
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#FF00FF"></span> | magenta | `#FF00FF` | (255, 0, 255) |
+| <span style="display:inline-block;width:3em;height:1.2em;border:1px solid #888;background:#808080"></span> | gris | `#808080` | (128, 128, 128) |
+
+Si les trois valeurs sont identiques, on obtient du gris: foncé si la valeur
+est petite, clair si elle est grande.
+
+### Nombre de couleurs possibles
+
+Avec 3 octets (24 bits), on peut représenter
+$2^{24} = 16\,777\,216$ couleurs différentes. L'oeil humain en distingue
+environ 10 millions: c'est largement suffisant.
+
+### Essayez
+
+L'image ci-dessous contient un seul pixel. Modifiez ses trois valeurs pour
+obtenir du jaune, du cyan, puis un gris clair.
+
+<pre class="pnm-editor" data-save="images-pixel" data-size="120">
+P3
+1 1
+255
+255 0 0
+</pre>
 
 ### Exercice {num2}`exercice`
 
@@ -250,13 +313,13 @@ suivantes avant de convertir l'image:
 3.  Quelle couleur est représentée par la valeur RGB: 255 0 0?
 4.  Que représente l'image dont l'encodage est donné ci-dessous?
 
-```{exec} pnm
+<pre class="pnm-editor" data-readonly data-convert>
 P3
 3 2
 255
 255 0 0 0 255 0 0 0 255
 255 255 0 0 0 0 255 255 255
-```
+</pre>
 
 ```{solution}
 {.lower-alpha-paren}
@@ -303,8 +366,7 @@ L'encodage de l'image ci-dessous à perdu son entête, complétez-le.
 
 Convertissez ensuite l'image pour vérifier votre réponse.
 
-```{exec} pnm
-:editor:
+<pre class="pnm-editor" data-save="images-entete">
 # Complétez l'entête
 0 0 1 0 0 0 0 0 1 0 0
 1 0 0 1 0 0 0 1 0 0 1
@@ -314,11 +376,11 @@ Convertissez ensuite l'image pour vérifier votre réponse.
 0 0 1 1 1 1 1 1 1 0 0
 0 0 1 0 0 0 0 0 1 0 0
 0 1 0 0 0 0 0 0 0 1 0
-```
+</pre>
 
 ````{solution}
 C'est un image en noir et blanc.
-```{exec} pnm
+<pre class="pnm-editor" data-readonly>
 P1
 11 8
 0 0 1 0 0 0 0 0 1 0 0
@@ -329,7 +391,7 @@ P1
 0 0 1 1 1 1 1 1 1 0 0
 0 0 1 0 0 0 0 0 1 0 0
 0 1 0 0 0 0 0 0 0 1 0
-```
+</pre>
 ````
 
 ### Exercice {num2}`exercice`
@@ -343,11 +405,10 @@ questions sans convertir l'image:
 3.  Que représente le 100 (4ème valeur)?
 4.  Y a-t-il une logique dans les valeurs qui représentent l'image? Que peut-on en conclure?
 
-```{exec} pnm
-:editor:
+<pre class="pnm-editor" data-save="images-degrade" data-convert>
 P2 6 4 100 0 4 8 12 16 20 24 28 32 36 40 44
 48 52 56 60 64 68 72 76 80 84 88 92
-```
+</pre>
 
 ```{solution}
 {.lower-alpha-paren}
@@ -369,22 +430,7 @@ propriétés suivantes:
 - Gris très clair correspond à la nuance 230
 - Blanc correspond à 255
 
-```{exec} pnm
-:after: zelda
-:when: load
-:class: hidden
-```
-
-```{exec} pnm
-:editor: 08221482-3cad-4142-b599-bbbe5c4e7c3b
-P2
-8 7
-255
-```
-
-````{solution}
-```{exec} pnm
-:name: zelda
+<pre class="pnm-editor" data-mode="image" data-size="200">
 P2
 8 7
 255
@@ -395,7 +441,27 @@ P2
 255 0 204 204 204 153 0 255
 255 255 0 153 153 0 255 255
 255 255 255 0 0 255 255 255
-```
+</pre>
+
+<pre class="pnm-editor" data-save="images-zelda">
+P2
+8 7
+255
+</pre>
+
+````{solution}
+<pre class="pnm-editor" data-readonly>
+P2
+8 7
+255
+255 0 0 255 0 0 0 255
+0 230 204 0 204 204 153 0
+0 230 204 204 204 204 153 0
+0 204 204 204 204 204 153 0
+255 0 204 204 204 153 0 255
+255 255 0 153 153 0 255 255
+255 255 255 0 0 255 255 255
+</pre>
 ````
 
 ### Exercice {num2}`exercice`
@@ -403,20 +469,7 @@ P2
 Reproduisez Kirby, un personnage de Nintendo. Pour trouver les bonnes couleurs
 utilisez la [palette de couleurs](https://htmlcolorcodes.com/color-names/).
 
-```{exec} pnm
-:after: kirby
-:when: load
-:class: hidden
-```
-
-```{exec} pnm
-:editor: e0545ee7-dcd9-433d-9e2e-e8540420e3db
-P3
-```
-
-````{solution}
-```{exec} pnm
-:name: kirby
+<pre class="pnm-editor" data-mode="image" data-size="200">
 P3
 5 5
 255
@@ -425,7 +478,23 @@ P3
 255 149 184 0 0 0 255 149 184 0 0 0 255 149 184
 255 255 255 255 149 184 255 149 184 255 149 184 255 255 255
 255 0 85 255 0 85 255 255 255 255 0 85 255 0 85
-```
+</pre>
+
+<pre class="pnm-editor" data-save="images-kirby">
+P3
+</pre>
+
+````{solution}
+<pre class="pnm-editor" data-readonly>
+P3
+5 5
+255
+255 255 255 255 149 184 255 149 184 255 149 184 255 255 255
+255 149 184 40 0 255 255 149 184 40 0 255 255 149 184
+255 149 184 0 0 0 255 149 184 0 0 0 255 149 184
+255 255 255 255 149 184 255 149 184 255 149 184 255 255 255
+255 0 85 255 0 85 255 255 255 255 0 85 255 0 85
+</pre>
 ````
 
 ### Exercice {num2}`exercice`
@@ -438,8 +507,6 @@ Quelques idées: un animal, un emoji, pacman, un fantôme, un goomba, un champig
 
 [Palette de couleurs](https://htmlcolorcodes.com/color-names/)
 
-```{exec} pnm
-:editor: 0293cf50-147d-4245-a94a-11cd75dd62ff
-
-```
+<pre class="pnm-editor" data-save="images-creation">
+</pre>
 
