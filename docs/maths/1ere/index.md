@@ -54,3 +54,7 @@ func_quad_main
 [Trigonométrie dans le triangle rectangle - exemples](https://www.e-apprendre.ch/t-doc/maths/1ere/trigo-exemples.html)
 
 [Trigonométrie dans le triangle rectangle - exercices](https://www.e-apprendre.ch/t-doc/maths/1ere/trigo-exercices.html)
+
+[Trigonométrie dans le triangle rectangle - mesure de la tour Eiffel](https://www.e-apprendre.ch/t-doc/maths/1ere/lea-tour-effeil.html)
+
+[Trigonométrie dans le triangle rectangle - loto](https://www.e-apprendre.ch/t-doc/maths/1ere/loto-trigo.html)

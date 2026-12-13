@@ -26,3 +26,5 @@
 [Dérivation - lien dérivée et variations](https://e-apprendre.ch/t-doc/maths/3eme/derivee-variations-app.html)
 
 [Dérivation - activité associer f et f'](https://e-apprendre.ch/t-doc/maths/3eme/jeu-familles-derivee.html)
+
+[Dérivation - loto](https://e-apprendre.ch/t-doc/maths/3eme/loto-derivees.html)
