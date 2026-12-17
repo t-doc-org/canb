@@ -14,6 +14,7 @@ revisions-synthese
 revisions-synthese-pt
 boucle-for
 fonctions
+noel-python
 fonctions-exo-supp
 fonctions-lab1
 listes-decouverte
