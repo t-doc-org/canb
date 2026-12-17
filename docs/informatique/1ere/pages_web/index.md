@@ -7,4 +7,5 @@
 :maxdepth: 1
 numerique_projet.md
 numerique_themes.md
+noel-page-web.md
 ```

@@ -12,4 +12,6 @@ outil-bin-dec-hex
 caracteres-intro
 caracteres
 images
+synthese-representation
+quiz-representation
 ```
